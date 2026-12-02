@@ -8,11 +8,13 @@ public class ConfiguredRobot {
     MechanumDrive drive = new MechanumDrive();
     Intake intake = new Intake();
     FlyShooter shooter = new FlyShooter();
+    TurretTracker tracker;
 
     public void init(HardwareMap hwMap) {
         drive.init(hwMap);
         shooter.init(hwMap);
         intake.init(hwMap);
+        tracker = new TurretTracker(hwMap);
     }
     public void drive(double forward, double strafe, double rotate) {
         drive.driveFieldOriented(forward, strafe, rotate);
@@ -51,5 +53,13 @@ public class ConfiguredRobot {
 
     public void closeServoGate() {
         shooter.close();
+    }
+
+    public void trackRed() {
+        tracker.track("red");
+    }
+
+    public void trackBlue() {
+        tracker.track("blue");
     }
 }

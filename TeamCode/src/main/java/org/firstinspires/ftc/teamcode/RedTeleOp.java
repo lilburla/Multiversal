@@ -10,20 +10,18 @@ import org.firstinspires.ftc.teamcode.mechanisms.TurretTracker;
 @TeleOp
 public class RedTeleOp extends OpMode {
     ConfiguredRobot robot = new ConfiguredRobot();
-    TurretTracker tracker;
     double forward, strafe, rotate;
     private int velocityToAddToFlywheel = 100;
 
     @Override
     public void init() {
         robot.init(hardwareMap);
-        tracker = new TurretTracker(hardwareMap);
         telemetry.addLine("Init Complete");
     }
 
     @Override
     public void loop() {
-        tracker.track("red");
+        robot.trackRed();
         robot.runShooter();
         forward = -1 * gamepad1.left_stick_y;
         strafe = gamepad1.left_stick_x;
