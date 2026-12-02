@@ -10,6 +10,7 @@ import org.firstinspires.ftc.teamcode.mechanisms.Constants;
 public class FirstTeleOp extends OpMode {
     ConfiguredRobot robot = new ConfiguredRobot();
     double forward, strafe, rotate;
+    private int velocityToAddToFlywheel = 100;
 
     @Override
     public void init() {
@@ -31,19 +32,31 @@ public class FirstTeleOp extends OpMode {
         }
 
         if (gamepad1.right_trigger >= Constants.TRIGGER_THRESHOLD) {
-            robot.startShooting();
+            robot.openServoGate();
         } else {
-            robot.stopShooting();
+            robot.closeServoGate();
         }
 
         if (gamepad1.b) {
             robot.outtake();
-        } else {
+        } else if (gamepad1.a){
             robot.intake();
+        }else{
+            robot.stopIntakeMotors();
         }
 
         if (gamepad1.dpad_left) {
             robot.resetHeading();
         }
+
+        //Testing
+        if (gamepad2.leftBumperWasPressed()){
+            Constants.FLYWHEEL_VELOCITY = 155;
+        }else if(gamepad2.rightBumperWasPressed()){
+            Constants.FLYWHEEL_VELOCITY = 205;
+        }
+        telemetry.addData("Flywheel Velocity: ", Constants.FLYWHEEL_VELOCITY);
+
+
     }
 }

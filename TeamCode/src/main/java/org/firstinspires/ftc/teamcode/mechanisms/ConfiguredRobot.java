@@ -33,6 +33,7 @@ public class ConfiguredRobot {
         shooter.run();
     }
 
+
     public void intake() {
         intake.inTake();
     }
@@ -40,12 +41,15 @@ public class ConfiguredRobot {
     public void outtake() {
         intake.outTake();
     }
-
-    public void startShooting() {
-        intake.open();
+    public void stopIntakeMotors(){
+        intake.stopIntakePower();
     }
 
-    public void stopShooting() {
-        intake.close();
+    public void openServoGate() {
+        shooter.open();
+    }
+
+    public void closeServoGate() {
+        shooter.close();
     }
 }
