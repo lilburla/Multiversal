@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 @TeleOp
 public class FlowerIntakeTest extends OpMode {
     private static final double intake = 0;
+
     private static final double none = 1;
     private Servo leftFlowerIntakeServo, rightFlowerIntakeServo;
 

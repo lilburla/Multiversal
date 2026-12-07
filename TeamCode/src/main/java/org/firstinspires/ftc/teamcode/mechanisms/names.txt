@@ -1,0 +1,15 @@
+front Left Motor: "front_left_drive"
+back Left Motor: "back_left_drive"
+front Right Motor: "front_right_drive"
+back Right Motor: "back_right_drive"
+
+imu: "imu"
+
+intake motor: "intake_motor"
+
+shooting servo gate: "shooting_servo"
+flywheel 1 (right flywheel on v1: "flywheel_1"
+flywheel 2 (left flywheel on v1): "flywheel_2"
+
+limelight: "limelight"
+turretMotor: "turretMotor"

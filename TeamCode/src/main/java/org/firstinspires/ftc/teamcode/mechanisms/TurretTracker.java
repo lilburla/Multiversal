@@ -27,7 +27,7 @@ public class TurretTracker {
     private int currentPipeline = -1;
 
     public TurretTracker(HardwareMap hardwareMap) {
-        limelight = hardwareMap.get(Limelight3A.class, "lightlight");
+        limelight = hardwareMap.get(Limelight3A.class, "limelight");
         imu = hardwareMap.get(IMU.class, "imu");
         turretMotor = hardwareMap.get(DcMotor.class, "turretMotor");
 
