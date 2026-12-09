@@ -10,10 +10,13 @@ public class ConfiguredRobot {
     FlyShooter shooter = new FlyShooter();
     TurretTracker tracker;
 
+    FlowerServos flowerServos;
+
     public void init(HardwareMap hwMap) {
         drive.init(hwMap);
         shooter.init(hwMap);
         intake.init(hwMap);
+        flowerServos.init(hwMap);
         tracker = new TurretTracker(hwMap);
     }
     public void drive(double forward, double strafe, double rotate) {
@@ -61,5 +64,13 @@ public class ConfiguredRobot {
 
     public void trackBlue() {
         tracker.track("blue");
+    }
+
+    public void flowerIntakeMoveDown(){
+        flowerServos.flowerIntakeMoveDown();
+    }
+
+    public void flowerIntakeMoveUp(){
+        flowerServos.flowerIntakeMoveUp();
     }
 }

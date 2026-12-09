@@ -11,6 +11,7 @@ import org.firstinspires.ftc.teamcode.mechanisms.TurretTracker;
 public class BlueTeleOp extends OpMode {
     ConfiguredRobot robot = new ConfiguredRobot();
     double forward, strafe, rotate;
+    boolean flowerServoDown = false;
     private int velocityToAddToFlywheel = 100;
 
     @Override
@@ -58,6 +59,15 @@ public class BlueTeleOp extends OpMode {
             Constants.FLYWHEEL_VELOCITY = 205;
         }
         telemetry.addData("Flywheel Velocity: ", Constants.FLYWHEEL_VELOCITY);
+
+        if(gamepad1.leftBumperWasPressed()){
+            if(flowerServoDown){
+                robot.flowerIntakeMoveUp();
+            }else{
+                robot.flowerIntakeMoveDown();
+            }
+            flowerServoDown = !flowerServoDown;
+        }
 
 
     }

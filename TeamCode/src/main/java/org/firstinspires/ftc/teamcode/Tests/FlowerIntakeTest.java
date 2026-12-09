@@ -12,8 +12,8 @@ public class FlowerIntakeTest extends OpMode {
 
     @Override
     public void init() {
-        leftFlowerIntakeServo = hardwareMap.get(Servo.class, "leftFlowerMech");
-        rightFlowerIntakeServo = hardwareMap.get(Servo.class, "rightFlowerMech");
+        leftFlowerIntakeServo = hardwareMap.get(Servo.class, "left_flower_servo");
+        rightFlowerIntakeServo = hardwareMap.get(Servo.class, "right_flower_servo");
         rightFlowerIntakeServo.setDirection(Servo.Direction.REVERSE);
     }
 
