@@ -11,14 +11,14 @@ public class Intake {
 
     public void init(HardwareMap hwMap) {
         intake = hwMap.get(DcMotor.class, "intake_motor");
-
+        intake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
     }
 
-    public void inTake() {
+    public void outtake() {
         intake.setPower(-1 * Constants.INTAKE_POWER);
     }
 
-    public void outTake() {
+    public void intake() {
         intake.setPower(Constants.INTAKE_POWER);
     }
 

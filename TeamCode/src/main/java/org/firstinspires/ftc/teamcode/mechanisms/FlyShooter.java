@@ -19,8 +19,8 @@ public class FlyShooter {
     public void init(HardwareMap hwMap) {
         gate = hwMap.get(Servo.class, "shooting_servo");
         setPos(Constants.GATE_CLOSED);
-        fly1 = hwMap.get(DcMotorEx.class, "flywheel_1");
-        fly2 = hwMap.get(DcMotorEx.class, "flywheel_2");
+        fly1 = hwMap.get(DcMotorEx.class, "flywheel_left");
+        fly2 = hwMap.get(DcMotorEx.class, "flywheel_right");
         PIDFCoefficients leftFlywheelPidCoefficients = new PIDFCoefficients(Constants.LEFT_FLYWHEEL_F, 0, 0, Constants.LEFT_FLYWHEEL_P);
         PIDFCoefficients rightFlywheelPidCoefficients = new PIDFCoefficients(Constants.RIGHT_FLYWHEEL_F, 0, 0, Constants.RIGHT_FLYWHEEL_P);
 

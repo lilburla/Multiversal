@@ -13,12 +13,12 @@ public class Constants {
 
     //Flywheel
 //TEMPORARILY NOT FINAL TO TEST FLYWHEEL SPEED FOR TELEOP
-    public static double FLYWHEEL_VELOCITY = 155;
-    //LEFT FLYWHEEL = FLYWHEEL1 (idk if thats left or right but whatever u get for tuning flywheel 1 put below)
-    public static final double LEFT_FLYWHEEL_P = 95.5964;
-    public static final double LEFT_FLYWHEEL_F = 12.8500;
-    //RIGHT FLYWHEEL = FLYWHEEL2 (same thing whatever u get for tuning flywheel 2 put below)
+    public static double FLYWHEEL_VELOCITY = 300;
+    //LEFT FLYWHEEL = LEFT FLYWHEEL TUNING (idk if thats left or right but whatever u get for tuning flywheel 1 put below)
+    public static final double LEFT_FLYWHEEL_P = 83.5073;
+    public static final double LEFT_FLYWHEEL_F = 12.2145;
+    //RIGHT FLYWHEEL = RIGHT FLYWHEEL TUNING (same thing whatever u get for tuning flywheel 2 put below)
 
-    public static final double RIGHT_FLYWHEEL_P = 94.9098;
-    public static final double RIGHT_FLYWHEEL_F = 13.8523;
+    public static final double RIGHT_FLYWHEEL_P = 94.3150;
+    public static final double RIGHT_FLYWHEEL_F = 12.8601;
 }

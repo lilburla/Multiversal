@@ -4,6 +4,7 @@ import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.gam
 
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
+/*
 
 public class FlowerServos {
     private static final double intake = 0;
@@ -31,3 +32,4 @@ public class FlowerServos {
 
 
 }
+*/

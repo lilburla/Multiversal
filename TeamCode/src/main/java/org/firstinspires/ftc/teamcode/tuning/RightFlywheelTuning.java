@@ -20,7 +20,7 @@ public class RightFlywheelTuning extends OpMode {
 
     @Override
     public void init() {
-        fly2 = hardwareMap.get(DcMotorEx.class, "flywheel_2");
+        fly2 = hardwareMap.get(DcMotorEx.class, "flywheel_right");
         fly2.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         fly2.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         fly2.setDirection(DcMotorSimple.Direction.REVERSE);

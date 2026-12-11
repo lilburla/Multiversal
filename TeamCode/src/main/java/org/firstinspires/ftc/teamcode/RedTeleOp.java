@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.mechanisms.ConfiguredRobot;
 import org.firstinspires.ftc.teamcode.mechanisms.Constants;
-import org.firstinspires.ftc.teamcode.mechanisms.TurretTracker;
+//import org.firstinspires.ftc.teamcode.mechanisms.TurretTracker;
 
 @TeleOp
 public class RedTeleOp extends OpMode {
@@ -17,13 +17,15 @@ public class RedTeleOp extends OpMode {
     public void init() {
         robot.init(hardwareMap);
         telemetry.addLine("Init Complete");
+        robot.closeServoGate();
+
     }
 
     @Override
     public void loop() {
         robot.trackRed();
         robot.runShooter();
-        forward = -1 * gamepad1.left_stick_y;
+        forward = gamepad1.left_stick_y;
         strafe = gamepad1.left_stick_x;
         rotate = gamepad1.right_stick_x;
 
@@ -58,6 +60,7 @@ public class RedTeleOp extends OpMode {
             Constants.FLYWHEEL_VELOCITY = 205;
         }
         telemetry.addData("Flywheel Velocity: ", Constants.FLYWHEEL_VELOCITY);
+
 
 
     }

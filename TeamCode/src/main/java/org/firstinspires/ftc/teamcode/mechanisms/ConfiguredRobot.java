@@ -8,16 +8,16 @@ public class ConfiguredRobot {
     MechanumDrive drive = new MechanumDrive();
     Intake intake = new Intake();
     FlyShooter shooter = new FlyShooter();
-    TurretTracker tracker;
+   // TurretTracker tracker;
 
-    FlowerServos flowerServos;
+//    FlowerServos flowerServos;
 
     public void init(HardwareMap hwMap) {
         drive.init(hwMap);
         shooter.init(hwMap);
         intake.init(hwMap);
-        flowerServos.init(hwMap);
-        tracker = new TurretTracker(hwMap);
+        //flowerServos.init(hwMap);
+        //tracker = new TurretTracker(hwMap);
     }
     public void drive(double forward, double strafe, double rotate) {
         drive.driveFieldOriented(forward, strafe, rotate);
@@ -39,12 +39,12 @@ public class ConfiguredRobot {
     }
 
 
-    public void intake() {
-        intake.inTake();
+    public void outtake() {
+        intake.outtake();
     }
 
-    public void outtake() {
-        intake.outTake();
+    public void intake() {
+        intake.intake();
     }
     public void stopIntakeMotors(){
         intake.stopIntakePower();
@@ -59,18 +59,18 @@ public class ConfiguredRobot {
     }
 
     public void trackRed() {
-        tracker.track("red");
+        //tracker.track("red");
     }
 
     public void trackBlue() {
-        tracker.track("blue");
+        //tracker.track("blue");
     }
 
     public void flowerIntakeMoveDown(){
-        flowerServos.flowerIntakeMoveDown();
+        //flowerServos.flowerIntakeMoveDown();
     }
 
     public void flowerIntakeMoveUp(){
-        flowerServos.flowerIntakeMoveUp();
+        //flowerServos.flowerIntakeMoveUp();
     }
 }

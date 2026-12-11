@@ -21,7 +21,7 @@ public class LeftFlywheelTuning extends OpMode {
 
     @Override
     public void init() {
-        fly1 = hardwareMap.get(DcMotorEx.class, "flywheel_1");
+        fly1 = hardwareMap.get(DcMotorEx.class, "flywheel_left");
         fly1.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         fly1.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         PIDFCoefficients pidCoefficients = new PIDFCoefficients(P, 0, 0, F);
