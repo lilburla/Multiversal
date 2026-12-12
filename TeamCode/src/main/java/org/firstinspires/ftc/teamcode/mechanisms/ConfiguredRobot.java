@@ -37,8 +37,12 @@ public class ConfiguredRobot {
     public void runShooter() {
         shooter.run();
     }
-
-
+    public void multiplyVel(double multiplier) {
+        shooter.multiplyVel(multiplier);
+    }
+    public void resetShooter() {
+        shooter.reset();
+    }
     public void outtake() {
         intake.outtake();
     }

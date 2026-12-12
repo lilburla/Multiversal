@@ -21,4 +21,5 @@ public class Constants {
 
     public static final double RIGHT_FLYWHEEL_P = 94.3150;
     public static final double RIGHT_FLYWHEEL_F = 12.8601;
+    public static final int SHOOT_TICKS = 400;
 }

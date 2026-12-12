@@ -31,6 +31,14 @@ public class FlyShooter {
         fly1.setVelocity(Constants.FLYWHEEL_VELOCITY);
         fly2.setVelocity(-1 * Constants.FLYWHEEL_VELOCITY);
     }
+    public void multiplyVel(double multiplier) {
+        fly1.setVelocity(fly1.getVelocity() * multiplier);
+        fly2.setVelocity(fly2.getVelocity() * multiplier);
+    }
+    public void reset() {
+        fly1.setVelocity(Constants.FLYWHEEL_VELOCITY);
+        fly2.setVelocity(-1 * Constants.FLYWHEEL_VELOCITY);
+    }
 
     public void open() {
         setPos(Constants.GATE_OPEN);
