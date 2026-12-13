@@ -13,9 +13,9 @@ public class BlueTeleOp extends OpMode {
     double forward, strafe, rotate;
     boolean flowerServoDown = false;
     private int velocityToAddToFlywheel = 100;
-    private boolean firstDone = false;
-    private boolean shootStat = false;
-    private int shootTickCounter = 0;
+    //private boolean firstDone = false;
+    //private boolean shootStat = false;
+    //private int shootTickCounter = 0;
 
     @Override
     public void init() {
@@ -28,10 +28,10 @@ public class BlueTeleOp extends OpMode {
     @Override
     public void loop() {
         robot.trackBlue();
-        if (!firstDone) {
+        //if (!firstDone) {
             robot.runShooter();
-            firstDone = true;
-        }
+            //firstDone = true;
+        //}
         forward = gamepad1.left_stick_y;
         strafe = gamepad1.left_stick_x;
         rotate = gamepad1.right_stick_x;
@@ -42,21 +42,28 @@ public class BlueTeleOp extends OpMode {
             robot.drive(forward * Constants.REG_MODE, strafe * Constants.REG_MODE, rotate * Constants.REG_MODE);
         }
 
-        if (gamepad1.right_trigger >= Constants.TRIGGER_THRESHOLD && !shootStat) {
+        if (gamepad1.right_trigger >= Constants.TRIGGER_THRESHOLD /*&& !shootStat*/) {
             robot.openServoGate();
-            shootStat = true;
+            //robot.intake();
+            //shootStat = true;
+        } else {
+            robot.closeServoGate();
         }
+
+        /*
         if (Constants.SHOOT_TICKS/3 == shootTickCounter || 2*Constants.SHOOT_TICKS/3 == shootTickCounter) {
             robot.multiplyVel(0.1);
         }
         if(shootTickCounter == Constants.SHOOT_TICKS) {
             robot.closeServoGate();
             shootStat = false;
+            robot.stopIntakeMotors();
             robot.resetShooter();
         }
         if (shootStat) {
             shootTickCounter++;
         }
+         */
 
         if (gamepad1.b) {
             robot.outtake();

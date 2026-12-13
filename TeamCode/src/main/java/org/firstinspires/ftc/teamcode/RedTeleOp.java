@@ -12,9 +12,9 @@ public class RedTeleOp extends OpMode {
     ConfiguredRobot robot = new ConfiguredRobot();
     double forward, strafe, rotate;
     private int velocityToAddToFlywheel = 100;
-    private boolean firstDone = false;
-    private boolean shootStat = false;
-    private int shootTickCounter = 0;
+    //private boolean firstDone = false;
+    //private boolean shootStat = false;
+    //private int shootTickCounter = 0;
 
     @Override
     public void init() {
@@ -27,10 +27,10 @@ public class RedTeleOp extends OpMode {
     @Override
     public void loop() {
         robot.trackRed();
-        if (!firstDone) {
+        //if (!firstDone) {
             robot.runShooter();
-            firstDone = true;
-        }
+            //firstDone = true;
+        //}
         forward = gamepad1.left_stick_y;
         strafe = gamepad1.left_stick_x;
         rotate = gamepad1.right_stick_x;
@@ -41,21 +41,28 @@ public class RedTeleOp extends OpMode {
             robot.drive(forward * Constants.REG_MODE, strafe * Constants.REG_MODE, rotate * Constants.REG_MODE);
         }
 
-        if (gamepad1.right_trigger >= Constants.TRIGGER_THRESHOLD && !shootStat) {
+        if (gamepad1.right_trigger >= Constants.TRIGGER_THRESHOLD /*&& !shootStat*/) {
             robot.openServoGate();
-            shootStat = true;
+            //robot.intake();
+            // shootStat = true;
+        } else {
+            robot.closeServoGate();
         }
+
+        /*
         if (Constants.SHOOT_TICKS/3 == shootTickCounter || 2*Constants.SHOOT_TICKS/3 == shootTickCounter) {
             robot.multiplyVel(0.1);
         }
         if(shootTickCounter == Constants.SHOOT_TICKS) {
             robot.closeServoGate();
             shootStat = false;
+            robot.stopIntakeMotors();
             robot.resetShooter();
         }
         if (shootStat) {
             shootTickCounter++;
         }
+         */
 
         if (gamepad1.b) {
             robot.outtake();
@@ -70,6 +77,7 @@ public class RedTeleOp extends OpMode {
         }
 
         //Testing
+        /*
         if (gamepad2.leftBumperWasPressed()){
             Constants.FLYWHEEL_VELOCITY = 155;
         }else if(gamepad2.rightBumperWasPressed()){
@@ -77,7 +85,6 @@ public class RedTeleOp extends OpMode {
         }
         telemetry.addData("Flywheel Velocity: ", Constants.FLYWHEEL_VELOCITY);
 
-
-
+         */
     }
 }
