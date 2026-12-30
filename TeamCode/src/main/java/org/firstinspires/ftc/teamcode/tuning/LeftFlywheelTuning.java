@@ -11,8 +11,8 @@ import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 @TeleOp(name = "Left Flywheel Tuning")
 public class LeftFlywheelTuning extends OpMode {
     private DcMotorEx fly1;
-    public double highVelocity = 1500;
-    double lowVelocity = 900;
+    public double highVelocity = 500;
+    double lowVelocity = 150;
     double curTargetVelocity = highVelocity;
     double P = 0;
     double F = 0;
