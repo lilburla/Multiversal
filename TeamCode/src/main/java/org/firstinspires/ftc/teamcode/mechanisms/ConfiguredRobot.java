@@ -8,25 +8,19 @@ public class ConfiguredRobot {
     MechanumDrive drive = new MechanumDrive();
     Intake intake = new Intake();
     FlyShooter shooter = new FlyShooter();
-
-    TurretTrackerV2 turretTrackerWithPinpoint = new TurretTrackerV2();
    // TurretTracker tracker;
 
 //    FlowerServos flowerServos;
 
-    public void init(HardwareMap hwMap, boolean isRedAlliance) {
+    public void init(HardwareMap hwMap) {
         drive.init(hwMap);
         shooter.init(hwMap);
         intake.init(hwMap);
-        turretTrackerWithPinpoint.init(hwMap, isRedAlliance);
         //flowerServos.init(hwMap);
         //tracker = new TurretTracker(hwMap);
     }
     public void drive(double forward, double strafe, double rotate) {
         drive.driveFieldOriented(forward, strafe, rotate);
-    }
-    public void aimTurret(){
-        turretTrackerWithPinpoint.aimTurret();
     }
 
     public void driveAuton(double forward, double strafe, double rotate) {
