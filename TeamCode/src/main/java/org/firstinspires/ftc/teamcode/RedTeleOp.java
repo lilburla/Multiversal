@@ -18,7 +18,7 @@ public class RedTeleOp extends OpMode {
 
     @Override
     public void init() {
-        robot.init(hardwareMap);
+        robot.init(hardwareMap, true);
         telemetry.addLine("Init Complete");
         robot.closeServoGate();
 
@@ -26,6 +26,7 @@ public class RedTeleOp extends OpMode {
 
     @Override
     public void loop() {
+        robot.aimTurret();
         robot.trackRed();
         //if (!firstDone) {
             robot.runShooter();

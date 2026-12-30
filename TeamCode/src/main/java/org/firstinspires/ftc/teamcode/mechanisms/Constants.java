@@ -14,6 +14,7 @@ public class Constants {
     //Flywheel
 //TEMPORARILY NOT FINAL TO TEST FLYWHEEL SPEED FOR TELEOP
     public static double FLYWHEEL_VELOCITY = 750;
+
     //LEFT FLYWHEEL = LEFT FLYWHEEL TUNING (idk if thats left or right but whatever u get for tuning flywheel 1 put below)
     public static final double LEFT_FLYWHEEL_P = 42.4712;
     public static final double LEFT_FLYWHEEL_F = 14.4986;
@@ -24,4 +25,8 @@ public class Constants {
     public static final double READY_TOLERANCE = 40;
     public static final double BALL_DROP = 80;
     public static final double STEADY_SECONDS = 0.15;
+    //calculated myself using pic of coordinates of biobuzz field
+    public static final double RED_HIVE_X = 58.9583333333;
+    public static final double BLUE_HIVE_X = 82.5416666667;
+
 }
