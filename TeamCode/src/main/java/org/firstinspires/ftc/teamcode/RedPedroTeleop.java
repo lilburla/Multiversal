@@ -42,8 +42,8 @@ public class RedPedroTeleop extends OpMode {
             driverForward = follower.pose().heading();
         }
 
-        // Start: robot is in the corner, so fix its position
-        if (gamepad1.startWasPressed()) {
+        // Dpad right: robot is in the corner, so fix its position
+        if (gamepad1.dpadRightWasPressed()) {
             driverForward += CORNER.heading() - follower.pose().heading();
             follower.setPose(CORNER);
         }

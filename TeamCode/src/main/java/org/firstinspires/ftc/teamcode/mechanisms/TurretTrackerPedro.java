@@ -3,13 +3,10 @@ package org.firstinspires.ftc.teamcode.mechanisms;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.HardwareMap;
-import com.qualcomm.robotcore.util.Range;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 
 public class TurretTrackerPedro {
-    // How far the turret can safely turn each way. Check the wires before raising this!
-    public static final double MAX_TURRET_DEGREES = 90;
     private static final double HIVE_Y = 70.75;
 
     private DcMotor turretMotor;
@@ -28,11 +25,16 @@ public class TurretTrackerPedro {
         double turretX = pose.x() + TurretTrackerV2.TURRET_OFFSET_X * Math.cos(h) - TurretTrackerV2.TURRET_OFFSET_Y * Math.sin(h);
         double turretY = pose.y() + TurretTrackerV2.TURRET_OFFSET_X * Math.sin(h) + TurretTrackerV2.TURRET_OFFSET_Y * Math.cos(h);
 
+        // Angle from the turret to the hive, compared to the robot's front
         double fieldAngle = Math.atan2(HIVE_Y - turretY, hiveX - turretX);
-        double degrees = Math.toDegrees(AngleUnit.normalizeRadians(fieldAngle - h));
-        degrees = Range.clip(degrees, -MAX_TURRET_DEGREES, MAX_TURRET_DEGREES);
+        double wantedDegrees = Math.toDegrees(fieldAngle - h);
 
-        turretMotor.setTargetPosition((int) Math.round(degrees * TurretTrackerV2.TICKS_PER_TURRET_DEGREE));
+        // Turn the shortest way there, with no limit
+        double currentDegrees = turretMotor.getCurrentPosition() / TurretTrackerV2.TICKS_PER_TURRET_DEGREE;
+        double error = AngleUnit.normalizeDegrees(wantedDegrees - currentDegrees);
+        double targetDegrees = currentDegrees + error;
+
+        turretMotor.setTargetPosition((int) Math.round(targetDegrees * TurretTrackerV2.TICKS_PER_TURRET_DEGREE));
         turretMotor.setPower(TurretTrackerV2.TURRET_MAX_POWER);
     }
 }
