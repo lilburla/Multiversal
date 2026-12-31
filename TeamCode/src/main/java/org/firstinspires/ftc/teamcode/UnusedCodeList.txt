@@ -1,0 +1,57 @@
+UNUSED CODE LIST
+Checked at commit aacc723. All paths start at the teamcode folder.
+
+=== 1. FILES THAT DO NOTHING ===
+
+All of the code is commented out:
+- mechanisms/TurretTracker.java (old Limelight turret, replaced)
+- mechanisms/FlowerServos.java (flower servos)
+- AutonWithPedropathingVisualizer/Constants.java (replaced by pedro/Constants.java)
+- AutonWithPedropathingVisualizer/BlueSideIntake.java *
+- AutonWithPedropathingVisualizer/BlueTwoFlowerIntake.java *
+- AutonWithPedropathingVisualizer/RedSideIntake.java *
+- AutonWithPedropathingVisualizer/RedTwoFlowerIntake.java *
+* KEEP until the real Pedro autons are made. These have the path points.
+
+Never show up on the Driver Station:
+- tests/AprilTagLimeLightTest.java (no @TeleOp)
+- tests/IntakeTest.java (no @TeleOp or @Autonomous)
+- tuning/FlywheelTuning.java (@Disabled, replaced by Left and Right tuning)
+
+=== 2. METHODS THAT DO NOTHING ===
+
+Never called:
+- ConfiguredRobot: turnToAngle()
+- MechanumDrive: turnToAngle(), getAngleError(), getHeading()
+  (the last two are only used by turnToAngle, so delete all of them together)
+- ShootCollectThenShoot: intakeFlower() (its only call is commented out)
+
+Empty inside:
+- ConfiguredRobot: flowerIntakeMoveDown(), flowerIntakeMoveUp()
+- ConfiguredRobot: trackRed(), trackBlue()
+  (the old TeleOps still call these, so delete those calls too)
+
+=== 3. VARIABLES THAT DO NOTHING ===
+
+- BlueTeleOp: velocityToAddToFlywheel, flowerServoDown
+- RedTeleOp: velocityToAddToFlywheel
+- Shoot4Park: TINY_MOVE_MS
+- ShootCollectThenShoot: TRIGGER_THRESHOLD, FLYWHEEL_POWER,
+  INTAKE_POWER, GATE_OPEN, GATE_CLOSED
+
+=== 4. STILL WORKS, BUT MAYBE NOT NEEDED (ask the team) ===
+
+- BlueTeleOp.java, RedTeleOp.java (replaced by the Pedro TeleOps, Om wants to test first)
+- ExamplePedroTeleOp.java (example only)
+- ExamplePedroAuto.java (doesn't move, but useful as a template)
+- tests/MotorTestV2.java (MotorAndIntakeTest does the same and more)
+- tests/FlowerIntakeTest.java (only needed if we use flower servos)
+
+=== DO NOT DELETE ===
+
+- mechanisms/TurretTrackerV2.java (the new turret code uses its numbers)
+- mechanisms/MechanumDrive.java (the 3 hardcoded autons use it)
+- OpModeStorage.java (the Pedro TeleOps use it)
+- pedro/procedures/AutoOffsets.java (PinpointTuner uses it)
+- PinpointTuner, MecanumTuner, ForesightTuner, Tests (pedro/Tuning.java uses them)
+- tuning/LeftFlywheelTuning.java, tuning/RightFlywheelTuning.java (to retune flywheels)
