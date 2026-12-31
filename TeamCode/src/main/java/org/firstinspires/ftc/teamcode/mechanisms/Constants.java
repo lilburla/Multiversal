@@ -7,7 +7,7 @@ public class Constants {
     public static final double SLOW_MODE = 0.15;
 
     //Intake
-    public static final double INTAKE_POWER = 0.85;
+    public static final double INTAKE_POWER = 0.7;
     public static final double GATE_OPEN = 0;
     public static final double GATE_CLOSED = 1;
 
