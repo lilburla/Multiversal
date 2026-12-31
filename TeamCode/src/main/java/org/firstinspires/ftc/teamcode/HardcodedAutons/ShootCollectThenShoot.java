@@ -32,7 +32,7 @@ public class ShootCollectThenShoot extends LinearOpMode {
 
     @Override
     public void runOpMode() {
-        robot.init(hardwareMap);
+        robot.init(hardwareMap, false);
         leftFlowerIntakeServo = hardwareMap.get(Servo.class, "leftFlowerMech");
         rightFlowerIntakeServo = hardwareMap.get(Servo.class, "rightFlowerMech");
         rightFlowerIntakeServo.setDirection(Servo.Direction.REVERSE);

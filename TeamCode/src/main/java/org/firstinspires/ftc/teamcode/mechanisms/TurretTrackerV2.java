@@ -33,8 +33,8 @@ public class TurretTrackerV2 {
 
 
     public void init(HardwareMap hwMap, boolean isRedAlliance) {
-        hwMap.get(GoBildaPinpointDriver.class, "pinpoint");
-        hwMap.get(DcMotor.class, "turretMotor");
+        pinpoint = hwMap.get(GoBildaPinpointDriver.class, "pinpoint");
+        turretMotor = hwMap.get(DcMotor.class, "turretMotor");
 
         //CHANGE TO PROPER X AND Y OFFSETS OF PINPOINT
         //SetToRobotConstant

@@ -22,6 +22,12 @@ public class ExamplePedroAuto extends OpMode {
 
     @Override
     public void loop() {
+        follower.update();
+    }
 
+    //Implement in all other autons for accurate endPose for teleop
+    @Override
+    public void stop() {
+        OpModeStorage.autonomousEndPose = follower.pose(); //saves your position in that file
     }
 }

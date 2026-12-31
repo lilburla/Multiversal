@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.mechanisms;
 
+import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import java.util.function.BooleanSupplier;
@@ -10,6 +11,9 @@ public class ConfiguredRobot {
     FlyShooter shooter = new FlyShooter();
 
     TurretTrackerV2 turretTrackerWithPinpoint = new TurretTrackerV2();
+
+    TurretTrackerPedro pedroTurret = new TurretTrackerPedro();
+
    // TurretTracker tracker;
 
 //    FlowerServos flowerServos;
@@ -71,6 +75,16 @@ public class ConfiguredRobot {
 
     public void trackBlue() {
         //tracker.track("blue");
+    }
+
+    public void initPedro(HardwareMap hwMap, boolean isRedAlliance) {
+        shooter.init(hwMap);
+        intake.init(hwMap);
+        pedroTurret.init(hwMap, isRedAlliance);
+    }
+
+    public void aimTurretPedro(Pose pose) {
+        pedroTurret.aim(pose);
     }
 
     public void flowerIntakeMoveDown(){

@@ -18,7 +18,7 @@ public class Shoot4Park extends LinearOpMode {
 
     @Override
     public void runOpMode() {
-        robot.init(hardwareMap);
+        robot.init(hardwareMap, false);
 
         waitForStart();
 

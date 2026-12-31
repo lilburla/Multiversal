@@ -13,7 +13,7 @@ public class ParkAuton extends LinearOpMode {
 
     @Override
     public void runOpMode() {
-        robot.init(hardwareMap);
+        robot.init(hardwareMap, false);
         ElapsedTime timer = new ElapsedTime();
         telemetry.addLine("Init Complete");
 
