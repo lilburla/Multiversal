@@ -3,6 +3,8 @@ package org.firstinspires.ftc.teamcode.mechanisms;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
+
 import java.util.function.BooleanSupplier;
 
 public class ConfiguredRobot {
@@ -10,11 +12,10 @@ public class ConfiguredRobot {
     Intake intake = new Intake();
     FlyShooter shooter = new FlyShooter();
 
-    TurretTrackerV2 turretTrackerWithPinpoint = new TurretTrackerV2();
+    TurretTrackerWithLimelight turretTracker = new TurretTrackerWithLimelight();
 
-    TurretTrackerPedro pedroTurret = new TurretTrackerPedro();
 
-   // TurretTracker tracker;
+    // TurretTracker tracker;
 
 //    FlowerServos flowerServos;
 
@@ -22,15 +23,36 @@ public class ConfiguredRobot {
         drive.init(hwMap);
         shooter.init(hwMap);
         intake.init(hwMap);
-        turretTrackerWithPinpoint.init(hwMap, isRedAlliance);
+        turretTracker.init(hwMap, isRedAlliance);
         //flowerServos.init(hwMap);
         //tracker = new TurretTracker(hwMap);
     }
+    public void startLimeLight(){
+        turretTracker.startLimelight();
+    }
+    public boolean isTurretTrackerInManualMode(){
+        return turretTracker.isManualMode();
+    }
+    public boolean getTippedStatus(){
+        return turretTracker.isTipped();
+    }
+    public void updateTurretTrackerWithLimeLight(){
+        turretTracker.updateLimelight();
+    }
+    public void toggleTurretTrackerManualMode(){
+        turretTracker.toggleManualMode();
+    }
+    public void flippedTippedStatus(){
+        turretTracker.undoTipError();
+    }
+    public void turretTrackerManualMode(double power){
+        turretTracker.manualMode(power);
+    }
+
+
+
     public void drive(double forward, double strafe, double rotate) {
         drive.driveFieldOriented(forward, strafe, rotate);
-    }
-    public void aimTurret(){
-        turretTrackerWithPinpoint.aimTurret();
     }
 
     public void driveAuton(double forward, double strafe, double rotate) {
@@ -77,15 +99,8 @@ public class ConfiguredRobot {
         //tracker.track("blue");
     }
 
-    public void initPedro(HardwareMap hwMap, boolean isRedAlliance) {
-        shooter.init(hwMap);
-        intake.init(hwMap);
-        pedroTurret.init(hwMap, isRedAlliance);
-    }
 
-    public void aimTurretPedro(Pose pose) {
-        pedroTurret.aim(pose);
-    }
+
 
     public void flowerIntakeMoveDown(){
         //flowerServos.flowerIntakeMoveDown();
