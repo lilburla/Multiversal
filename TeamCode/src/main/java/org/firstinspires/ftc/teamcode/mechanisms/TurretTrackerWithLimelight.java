@@ -201,6 +201,7 @@ public class TurretTrackerWithLimelight {
         turretMotor.setPower(power);
     }
     //java is stupid so i wrote this
+    //c++ better - Sankalp
     public boolean arrayContains(int[] array, int value){
         for(int num: array){
             if(num == value) return true;

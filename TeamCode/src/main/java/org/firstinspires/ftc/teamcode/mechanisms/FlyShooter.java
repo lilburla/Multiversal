@@ -43,28 +43,28 @@ public class FlyShooter {
     public double leftVelocity() { return fly1.getVelocity(); }
     public double rightVelocity() { return -fly2.getVelocity(); }
 
-    public boolean updateFeed(boolean wantsToShoot) {
-        double left = leftVelocity();
-        double right = rightVelocity();
-        double worstError = Math.max(Math.abs(left - target), Math.abs(right - target));
-        if (worstError > Constants.READY_TOLERANCE) steadyTimer.reset();
+        public boolean updateFeed(boolean wantsToShoot) {
+            double left = leftVelocity();
+            double right = rightVelocity();
+            double worstError = Math.max(Math.abs(left - target), Math.abs(right - target));
+            if (worstError > Constants.READY_TOLERANCE) steadyTimer.reset();
 
-        if (!wantsToShoot || target <= 0) {
-            feeding = false;
-        } else if (feeding) {
-            // speed dropped, so a ball just left: stop and recover
-            if (Math.min(left, right) < target - Constants.BALL_DROP) feeding = false;
-        } else if (steadyTimer.seconds() >= Constants.STEADY_SECONDS) {
-            feeding = true;
+            if (!wantsToShoot || target <= 0) {
+                feeding = false;
+            } else if (feeding) {
+                // speed dropped, so a ball just left: stop and recover
+                if (Math.min(left, right) < target - Constants.BALL_DROP) feeding = false;
+            } else if (steadyTimer.seconds() >= Constants.STEADY_SECONDS) {
+                feeding = true;
+            }
+
+            if (feeding) open(); else close();
+            return feeding;
         }
-
-        if (feeding) open(); else close();
-        return feeding;
+        public void open() {
+            setPos(Constants.GATE_OPEN);
+        }
+        public void close() {
+            setPos(Constants.GATE_CLOSED);
+        }
     }
-    public void open() {
-        setPos(Constants.GATE_OPEN);
-    }
-    public void close() {
-        setPos(Constants.GATE_CLOSED);
-    }
-}

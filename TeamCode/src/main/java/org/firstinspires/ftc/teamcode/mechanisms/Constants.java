@@ -13,19 +13,20 @@ public class Constants {
 
     //Flywheel
 //TEMPORARILY NOT FINAL TO TEST FLYWHEEL SPEED FOR TELEOP
-    public static double FLYWHEEL_VELOCITY = 750;
+    public static double FLYWHEEL_VELOCITY = 725;
+    //Changing this value lower to account for overshooting - Sankalp
 
     //LEFT FLYWHEEL = LEFT FLYWHEEL TUNING (idk if thats left or right but whatever u get for tuning flywheel 1 put below)
-    public static final double LEFT_FLYWHEEL_P = 42.4712;
-    public static final double LEFT_FLYWHEEL_F = 14.4986;
+    public static final double LEFT_FLYWHEEL_P = 82.1844;
+    public static final double LEFT_FLYWHEEL_F = 14.2460;
     //RIGHT FLYWHEEL = RIGHT FLYWHEEL TUNING (same thing whatever u get for tuning flywheel 2 put below)
 
-    public static final double RIGHT_FLYWHEEL_P = 53.1964;
-    public static final double RIGHT_FLYWHEEL_F = 19.7357;
+    public static final double RIGHT_FLYWHEEL_P = 89.2886;
+    public static final double RIGHT_FLYWHEEL_F = 13.5361;
     public static final double READY_TOLERANCE = 40;
     public static final double BALL_DROP = 80;
     public static final double STEADY_SECONDS = 0.15;
-    //calculated myself using pic of coordinates of biobuzz field
+    //calculated myself using pic of coordinates of biobuzz field - we proud of u ryan
     public static final double RED_HIVE_X = 58.9583333333;
     public static final double BLUE_HIVE_X = 82.5416666667;
 
