@@ -15,7 +15,13 @@ public class Intake {
     }
 
     public void outtake() {
-        intake.setPower(-1 * Constants.INTAKE_POWER);
+        intake.setPower(-Constants.INTAKE_POWER);
+    }
+    public void slowOuttake(){
+        intake.setPower(-Constants.SLOW_INTAKE_POWER);
+    }
+    public void slowIntake(){
+        intake.setPower(Constants.SLOW_INTAKE_POWER);
     }
 
     public void intake() {

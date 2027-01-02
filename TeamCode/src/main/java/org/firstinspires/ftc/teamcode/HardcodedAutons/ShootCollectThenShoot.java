@@ -1,6 +1,6 @@
 package org.firstinspires.ftc.teamcode.HardcodedAutons;
 
-
+/*
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.Servo;
@@ -85,7 +85,7 @@ public class ShootCollectThenShoot extends LinearOpMode {
             wait(500);
             shoot();
             //parking
-            */
+
             robot.driveAuton(0,0,ROTATE_CONSTANT);
             wait(TURN_NINETY_DEGREES_WAIT_TIME_MILLISECONDS);
             robot.driveAuton(MOVING_CONSTANT,0,0);
@@ -95,7 +95,7 @@ public class ShootCollectThenShoot extends LinearOpMode {
 
     }
     public void shoot(){
-        robot.openServoGate();
+        robot.speedUpFlywheelsAndOpenServoGate();
         wait(3000);
         robot.closeServoGate();
     }
@@ -113,4 +113,6 @@ public class ShootCollectThenShoot extends LinearOpMode {
 
     }
 }
+
+ */
 

@@ -27,7 +27,7 @@ public class RedTeleOp extends OpMode {
     @Override
     public void loop() {
         //if (!firstDone) {
-        robot.runShooter();
+        //robot.runShooter();
         //firstDone = true;
         //}
         forward = -gamepad1.left_stick_y;
@@ -41,11 +41,15 @@ public class RedTeleOp extends OpMode {
         }
 
         if (gamepad1.right_trigger >= Constants.TRIGGER_THRESHOLD /*&& !shootStat*/) {
-            robot.openServoGate();
+            robot.speedUpFlywheelsAndOpenServoGate();
+            robot.slowIntake();
+
             //robot.intake();
             // shootStat = true;
         } else {
             robot.closeServoGate();
+            robot.runFlywheelSlowSpeed();
+
         }
 
         /*
@@ -67,23 +71,15 @@ public class RedTeleOp extends OpMode {
             robot.outtake();
         } else if (gamepad1.a){
             robot.intake();
-        }else{
+        }else if (!(gamepad1.right_trigger >= Constants.TRIGGER_THRESHOLD)){
             robot.stopIntakeMotors();
         }
 
         if (gamepad1.dpad_left) {
             robot.resetHeading();
         }
+        telemetry.addData("Flywheel 1 velocity", robot.getFlyOneVelocity());
+        telemetry.addData("Needed velocity to open", Constants.FLYWHEEL_VELOCITY-50);
 
-        //Testing
-        /*
-        if (gamepad2.leftBumperWasPressed()){
-            Constants.FLYWHEEL_VELOCITY = 155;
-        }else if(gamepad2.rightBumperWasPressed()){
-            Constants.FLYWHEEL_VELOCITY = 205;
-        }
-        telemetry.addData("Flywheel Velocity: ", Constants.FLYWHEEL_VELOCITY);
-
-         */
     }
 }

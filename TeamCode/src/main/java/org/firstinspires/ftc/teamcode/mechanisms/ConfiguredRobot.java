@@ -1,9 +1,6 @@
 package org.firstinspires.ftc.teamcode.mechanisms;
 
-import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.hardware.HardwareMap;
-
-import org.firstinspires.ftc.robotcore.external.Telemetry;
 
 import java.util.function.BooleanSupplier;
 
@@ -18,6 +15,9 @@ public class ConfiguredRobot {
     // TurretTracker tracker;
 
 //    FlowerServos flowerServos;
+    public void runShooter(){
+        shooter.setTarget(Constants.FLYWHEEL_VELOCITY);
+    }
 
     public void init(HardwareMap hwMap, boolean isRedAlliance) {
         drive.init(hwMap);
@@ -66,25 +66,38 @@ public class ConfiguredRobot {
     public void resetHeading() {
         drive.resetHeading();
     }
-    public void runShooter() {
-        shooter.run();
-    }
     public boolean updateFeed(boolean wantsToShoot) { return shooter.updateFeed(wantsToShoot); }
     public double leftFlywheel() { return shooter.leftVelocity(); }
     public double rightFlywheel() { return shooter.rightVelocity(); }
     public void outtake() {
         intake.outtake();
     }
+    public void slowOuttake(){
+        intake.slowOuttake();
+    }
 
     public void intake() {
         intake.intake();
+    }
+
+    public void slowIntake(){
+        intake.slowIntake();
+    }
+    public double getFlyOneVelocity(){
+        return shooter.getFlyOneVelocity();
     }
     public void stopIntakeMotors(){
         intake.stopIntakePower();
     }
 
-    public void openServoGate() {
+    public void speedUpFlywheelsAndOpenServoGate() {
         shooter.open();
+    }
+    public void onlyOpenServoGate(){
+        shooter.open(true);
+    }
+    public void runFlywheelSlowSpeed(){
+        shooter.runSlowSpeed();
     }
 
     public void closeServoGate() {

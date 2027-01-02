@@ -41,11 +41,20 @@ public class BlueTeleOp extends OpMode {
             robot.drive(forward * Constants.REG_MODE, strafe * Constants.REG_MODE, rotate * Constants.REG_MODE);
         }
 
-        boolean feeding = robot.updateFeed(gamepad1.right_trigger >= Constants.TRIGGER_THRESHOLD);
+        //boolean feeding = robot.updateFeed(gamepad1.right_trigger >= Constants.TRIGGER_THRESHOLD);
+
+
+        if (gamepad1.right_trigger >= Constants.TRIGGER_THRESHOLD) {
+            robot.onlyOpenServoGate();
+            //robot.intake();
+            // shootStat = true;
+        } else {
+            robot.closeServoGate();
+        }
 
         if (gamepad1.b) {
             robot.outtake();
-        } else if (gamepad1.a || feeding) {
+        } else if (gamepad1.a /*|| feeding*/) {
             robot.intake();
         } else {
             robot.stopIntakeMotors();
@@ -60,7 +69,8 @@ public class BlueTeleOp extends OpMode {
         if (gamepad2.rightBumperWasPressed()) Constants.FLYWHEEL_VELOCITY += 25;
         telemetry.addData("Flywheel target", Constants.FLYWHEEL_VELOCITY);
         telemetry.addData("Left / right", "%.0f / %.0f", robot.leftFlywheel(), robot.rightFlywheel());
-        telemetry.addData("Feeding", feeding);
+        //telemetry.addData("Feeding", feeding);
+
         /*
         if(gamepad1.leftBumperWasPressed()){
             if(flowerServoDown){

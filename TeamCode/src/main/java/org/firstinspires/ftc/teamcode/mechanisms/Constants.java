@@ -8,12 +8,16 @@ public class Constants {
 
     //Intake
     public static final double INTAKE_POWER = 0.7;
+
+    public static final double SLOW_INTAKE_POWER = 0.7;
     public static final double GATE_OPEN = 0;
     public static final double GATE_CLOSED = 1;
 
     //Flywheel
 //TEMPORARILY NOT FINAL TO TEST FLYWHEEL SPEED FOR TELEOP
     public static double FLYWHEEL_VELOCITY = 725;
+
+    public static double SLOW_FLYWHEEL_VELOCITY = 435;
     //Changing this value lower to account for overshooting - Sankalp
 
     //LEFT FLYWHEEL = LEFT FLYWHEEL TUNING (idk if thats left or right but whatever u get for tuning flywheel 1 put below)

@@ -54,7 +54,7 @@ public class RedTeleOpWithLimelightTurretTracking extends OpMode {
 
 
         //if (!firstDone) {
-        robot.runShooter();
+        //robot.runShooter();
         //firstDone = true;
         //}
         forward = -gamepad1.left_stick_y;
@@ -68,11 +68,15 @@ public class RedTeleOpWithLimelightTurretTracking extends OpMode {
         }
 
         if (gamepad1.right_trigger >= Constants.TRIGGER_THRESHOLD /*&& !shootStat*/) {
-            robot.openServoGate();
+            robot.speedUpFlywheelsAndOpenServoGate();
+            robot.slowIntake();
+
             //robot.intake();
             // shootStat = true;
         } else {
             robot.closeServoGate();
+            robot.runFlywheelSlowSpeed();
+
         }
 
         /*
@@ -94,7 +98,7 @@ public class RedTeleOpWithLimelightTurretTracking extends OpMode {
             robot.outtake();
         } else if (gamepad1.a){
             robot.intake();
-        }else{
+        }else if (!(gamepad1.right_trigger >= Constants.TRIGGER_THRESHOLD)){
             robot.stopIntakeMotors();
         }
 

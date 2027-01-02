@@ -1,5 +1,5 @@
 package org.firstinspires.ftc.teamcode.HardcodedAutons;
-
+/*
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
@@ -32,7 +32,7 @@ public class Shoot4Park extends LinearOpMode {
     private void shoot4Balls() {
         robot.driveAuton(0.07, 0, 0);
         sleep(200);
-        robot.openServoGate();
+        robot.speedUpFlywheelsAndOpenServoGate();
         sleep(2000);
 
         robot.intake();
@@ -42,7 +42,7 @@ public class Shoot4Park extends LinearOpMode {
         sleep(SPIN_UP_MS + 2000 + SHOOT_MS);
 
         // Open gate to shoot balls
-//        robot.openServoGate();
+//        robot.speedUpFlywheelsAndOpenServoGate();
         //      sleep(SHOOT_MS + 1000);
 
 
@@ -62,3 +62,5 @@ public class Shoot4Park extends LinearOpMode {
         robot.stopIntakeMotors();
     }
 }
+
+ */
